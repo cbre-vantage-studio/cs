@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honeywell Analytics Options — CBRE Vantage Analytics</title>
+<style>
+:root {
+  --cg: #003F2D;
+  --ca: #17E88F;
+  --cd: #012A2D;
+  --dg: #435254;
+  --lg: #CAD1D3;
+  --mn: #032842;
+  --ce: #80BBAD;
+  --ct: #C0D4CB;
+  --wt: #EFECD2;
+  --sg: #538184;
+  --st: #96B3B6;
+  --cm: #7F8480;
+  --text: #1a1a1a;
+  --text-mid: #435254;
+  --text-light: #7F8480;
+  --bg: #ffffff;
+  --bg-hover: #f5f6f5;
+  --border: #CAD1D3;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #f0f1f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+#hc {
+  background: var(--bg);
+  width: 100%;
+  max-width: 860px;
+  border: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+
+/* Masthead */
+.mast { background: var(--cg); padding: 16px 22px 0; }
+.mast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.mast-left { display: flex; align-items: baseline; gap: 16px; }
+.wordmark {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #fff;
+  font-family: inherit;
+}
+.mast-sub { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+.mast-acts { display: flex; gap: 8px; }
+.mast-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.82);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.mast-btn:hover { background: rgba(255,255,255,0.2); }
+.mast-btn.on { background: rgba(23,232,143,0.18); border-color: var(--ca); color: var(--ca); }
+.accent-rule { height: 2px; background: var(--ca); }
+
+/* Columns */
+.hc-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.col-a { border-right: 1px solid var(--lg); }
+
+/* Column headers */
+.col-hdr { padding: 18px 20px 16px; }
+.col-hdr-a { background: var(--cg); }
+.col-hdr-b { background: var(--mn); }
+.col-opt { font-size: 11px; letter-spacing: 0.1em; margin-bottom: 8px; font-family: inherit; }
+.col-opt-a { color: var(--ca); }
+.col-opt-b { color: var(--st); }
+.col-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.col-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  outline: none;
+  cursor: text;
+  border-radius: 3px;
+  line-height: 1.25;
+}
+.col-name:focus {
+  background: rgba(255,255,255,0.12);
+  padding: 1px 6px;
+  margin: 0 -6px;
+}
+.col-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+.col-rec {
+  display: none;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-weight: 600;
+  background: var(--ca);
+  color: var(--cd);
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+.col-rec.on { display: inline-block; }
+.col-rec-btn {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 2px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.col-rec-btn:hover { border-color: rgba(255,255,255,0.5); color: rgba(255,255,255,0.9); }
+.col-stat { display: flex; align-items: baseline; gap: 6px; }
+.col-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1;
+}
+.col-num-a { color: var(--ca); }
+.col-num-b { color: var(--st); }
+.col-num-lbl { font-size: 12px; color: rgba(255,255,255,0.45); }
+.hdr-rule { height: 1px; opacity: 0.12; background: #fff; }
+
+/* Rows */
+.hc-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+.hc-row:hover { background: var(--bg-hover); }
+.hc-row:last-child { border-bottom: none; }
+.row-body { flex: 1; padding: 11px 20px; min-width: 0; }
+.row-top { display: flex; align-items: center; gap: 8px; min-width: 0; margin-bottom: 4px; }
+.row-name {
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  cursor: text;
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.row-name:focus {
+  white-space: normal;
+  overflow: visible;
+  background: #fff;
+  padding: 1px 5px;
+  margin: 0 -5px;
+  box-shadow: 0 0 0 1.5px var(--cg);
+  text-overflow: clip;
+  outline: none;
+}
+.sh-pill {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--ct);
+  color: var(--cd);
+  flex-shrink: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+.sh-pill.on { display: inline-block; }
+.row-src-row { display: flex; align-items: center; gap: 7px; }
+.row-src-lbl { font-size: 11px; color: var(--cm); letter-spacing: 0.05em; flex-shrink: 0; }
+.row-src {
+  font-size: 12px;
+  color: var(--text-mid);
+  outline: none;
+  cursor: text;
+  border-radius: 2px;
+}
+.row-src:focus {
+  background: var(--bg-hover);
+  padding: 0 4px;
+  margin: 0 -4px;
+  box-shadow: 0 0 0 1px var(--lg);
+  outline: none;
+}
+.row-del {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--lg);
+  font-size: 16px;
+  flex-shrink: 0;
+  align-self: stretch;
+  transition: color 0.1s;
+  font-family: inherit;
+}
+.row-del:hover { color: #c0392b; }
+.hc-row:hover .row-del { display: flex; }
+
+/* Add button */
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  cursor: pointer;
+  color: var(--cm);
+  font-size: 12px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.02em;
+  transition: all 0.1s;
+}
+.add-btn:hover { color: var(--cg); background: var(--bg-hover); }
+.add-icon { font-size: 16px; line-height: 1; color: var(--ca); font-weight: 300; }
+
+/* Footer */
+.foot {
+  padding: 12px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--cm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9f8;
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  #hc { border: none; max-width: 100%; }
+  .mast-acts, .row-del, .add-btn, .foot, .col-rec-btn { display: none !important; }
+  .hc-row:hover { background: none; }
+}
+</style>
+</head>
+<body>
+<div id="hc">
+
+  <div class="mast">
+    <div class="mast-row">
+      <div class="mast-left">
+        <span class="wordmark">CBRE</span>
+        <span class="mast-sub">Vantage Analytics &nbsp;·&nbsp; Honeywell account</span>
+      </div>
+      <div class="mast-acts">
+        <button class="mast-btn" id="sharedBtn" onclick="toggleShared()">Show shared</button>
+        <button class="mast-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+    <div class="accent-rule"></div>
+  </div>
+
+  <div class="hc-grid">
+
+    <div class="col-a">
+      <div class="col-hdr col-hdr-a">
+        <div class="col-opt col-opt-a">Option A</div>
+        <div class="col-meta">
+          <span class="col-name" contenteditable="true">Foundation Tech Stack</span>
+          <div class="col-actions">
+            <span class="col-rec" id="rec-a" onclick="toggleRec('a')">Recommended</span>
+            <button class="col-rec-btn" id="recbtn-a" onclick="toggleRec('a')">+ Recommend</button>
+          </div>
+        </div>
+        <div class="col-stat">
+          <span class="col-num col-num-a" id="cnt-a">4</span>
+          <span class="col-num-lbl">dashboards</span>
+        </div>
+      </div>
+      <div class="hdr-rule"></div>
+      <div id="rows-a"></div>
+      <button class="add-btn" onclick="addRow('a')">
+        <span class="add-icon">+</span>Add dashboard
+      </button>
+    </div>
+
+    <div>
+      <div class="col-hdr col-hdr-b">
+        <div class="col-opt col-opt-b">Option B</div>
+        <div class="col-meta">
+          <span class="col-name" contenteditable="true">Current Honeywell (VA)</span>
+          <div class="col-actions">
+            <span class="col-rec" id="rec-b" onclick="toggleRec('b')">Recommended</span>
+            <button class="col-rec-btn" id="recbtn-b" onclick="toggleRec('b')">+ Recommend</button>
+          </div>
+        </div>
+        <div class="col-stat">
+          <span class="col-num col-num-b" id="cnt-b">8</span>
+          <span class="col-num-lbl">dashboards</span>
+        </div>
+      </div>
+      <div class="hdr-rule"></div>
+      <div id="rows-b"></div>
+      <button class="add-btn" onclick="addRow('b')">
+        <span class="add-icon">+</span>Add dashboard
+      </button>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span>Click any text to edit &nbsp;·&nbsp; hover a row to remove &nbsp;·&nbsp; toggle shared badges to filter</span>
+    <span style="letter-spacing:0.04em">Honeywell &nbsp;·&nbsp; Confidential</span>
+  </div>
+
+</div>
+
+<script>
+const seed = {
+  a: [
+    { n: "FM Operations Dashboard",        s: "SI7",              sh: true  },
+    { n: "Asset Management Dashboard",     s: "Asset Insight",    sh: true  },
+    { n: "Financial Management Dashboard", s: "Adaptive Planning",sh: true  },
+    { n: "Saving Glidepath Dashboard",     s: "ValueTrack",       sh: true  }
+  ],
+  b: [
+    { n: "FM Operations Dashboard",        s: "SI7 / FMP",        sh: true  },
+    { n: "Asset Management Dashboard",     s: "Asset Insight",    sh: true  },
+    { n: "Financial Management Dashboard", s: "Adaptive Planning",sh: true  },
+    { n: "Saving Glidepath Dashboard",     s: "ValueTrack",       sh: true  },
+    { n: "Project Management",             s: "Kahua",            sh: false },
+    { n: "Occupancy Management",           s: "Serraview",        sh: false },
+    { n: "KPIs",                           s: "To be confirmed",  sh: false },
+    { n: "RFM",                            s: "To be confirmed",  sh: false }
+  ]
+};
+
+let sharedOnly = false;
+
+function makeRow(col, item) {
+  const d = document.createElement('div');
+  d.className = 'hc-row';
+  d.dataset.sh = item.sh ? '1' : '0';
+  d.innerHTML = `
+    <div class="row-body">
+      <div class="row-top">
+        <span class="row-name" contenteditable="true">${item.n}</span>
+        <button class="sh-pill${item.sh ? ' on' : ''}" title="Toggle shared">shared</button>
+      </div>
+      <div class="row-src-row">
+        <span class="row-src-lbl">Source</span>
+        <span class="row-src" contenteditable="true">${item.s}</span>
+      </div>
+    </div>
+    <button class="row-del" title="Remove row">&times;</button>
+  `;
+  d.querySelector('.sh-pill').onclick = function () {
+    this.classList.toggle('on');
+    d.dataset.sh = this.classList.contains('on') ? '1' : '0';
+    if (sharedOnly && d.dataset.sh !== '1') d.style.display = 'none';
+    updateCnt(col);
+  };
+  d.querySelector('.row-del').onclick = function () {
+    d.style.transition = 'opacity .18s';
+    d.style.opacity = '0';
+    setTimeout(() => { d.remove(); updateCnt(col); }, 180);
+  };
+  return d;
+}
+
+function render(col) {
+  const el = document.getElementById('rows-' + col);
+  el.innerHTML = '';
+  seed[col].forEach(item => el.appendChild(makeRow(col, item)));
+  updateCnt(col);
+}
+
+function updateCnt(col) {
+  const rows = [...document.querySelectorAll(`#rows-${col} .hc-row`)];
+  const n = sharedOnly ? rows.filter(r => r.dataset.sh === '1').length : rows.length;
+  document.getElementById('cnt-' + col).textContent = n;
+}
+
+function addRow(col) {
+  const list = document.getElementById('rows-' + col);
+  const row = makeRow(col, { n: 'New dashboard', s: 'Data source', sh: false });
+  row.style.opacity = '0';
+  list.appendChild(row);
+  row.offsetHeight;
+  row.style.transition = 'opacity .2s';
+  row.style.opacity = '1';
+  updateCnt(col);
+  setTimeout(() => {
+    const nm = row.querySelector('.row-name');
+    nm.focus();
+    const r = document.createRange();
+    r.selectNodeContents(nm);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }, 60);
+}
+
+function toggleShared() {
+  sharedOnly = !sharedOnly;
+  const btn = document.getElementById('sharedBtn');
+  btn.textContent = sharedOnly ? 'Show all' : 'Show shared';
+  btn.classList.toggle('on', sharedOnly);
+  document.querySelectorAll('.hc-row').forEach(r => {
+    r.style.display = (sharedOnly && r.dataset.sh !== '1') ? 'none' : '';
+  });
+  updateCnt('a');
+  updateCnt('b');
+}
+
+function toggleRec(col) {
+  const badge = document.getElementById('rec-' + col);
+  const btn = document.getElementById('recbtn-' + col);
+  const on = badge.classList.toggle('on');
+  btn.textContent = on ? 'Remove' : '+ Recommend';
+}
+
+render('a');
+render('b');
+</script>
+</body>
+</html>
